@@ -32,12 +32,12 @@ export const Trainers = () => {
     {
       name: 'Elena Vance',
       role: 'HIIT Specialist',
-      img: 'https://images.unsplash.com/photo-1548690312-e3b507d17a12?q=80&w=1974&auto=format&fit=crop'
+      img: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=2070&auto=format&fit=crop'
     },
     {
       name: 'Leon Brooks',
       role: 'Mobility & Recovery',
-      img: 'https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?q=80&w=2070&auto=format&fit=crop'
+      img: 'https://images.unsplash.com/photo-1548690312-e3b507d17a12?q=80&w=2070&auto=format&fit=crop'
     }
   ];
 

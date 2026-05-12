@@ -55,13 +55,15 @@ export const Features = () => {
   ];
 
   return (
-    <section id="pricing" ref={containerRef} className="py-32 px-6 bg-black/50">
+    <section id="programs" ref={containerRef} className="py-32 px-6 bg-black/50">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-6xl font-black mb-6">What <span className="text-accent italic">Sets</span> Us Apart</h2>
-          <p className="text-white/50 max-w-2xl mx-auto">
-            Experience a transformation like no other with our cutting-edge facilities and expert guidance tailored to your goals.
-          </p>
+        <div className="text-left mb-20">
+          <div className="inline-block px-3 py-1 bg-accent/10 border border-accent/30 rounded-full mb-6">
+            <span className="text-accent text-xs font-bold uppercase tracking-widest">Our Programs</span>
+          </div>
+          <h2 className="text-5xl md:text-8xl font-black mb-6 leading-[0.85] tracking-tighter italic uppercase">
+            What <span className="text-accent">Sets</span> <br /> Us Apart
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-[800px]">
@@ -97,14 +99,19 @@ export const Features = () => {
                 className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 group-hover:scale-105 transition-all duration-700"
               />
               <div className="relative z-10 p-8 h-full flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-black transition-all">
-                  {feature.icon}
+                <div className="flex justify-between items-start">
+                  <div className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-black transition-all">
+                    {feature.icon}
+                  </div>
+                  <span className="text-4xl font-black text-accent opacity-20 group-hover:opacity-100 transition-opacity leading-none">
+                    0{i + 1}
+                  </span>
                 </div>
                 <div>
-                  <h3 className="text-3xl font-black mb-2">{feature.title}</h3>
-                  <p className="text-white/60 mb-6 group-hover:text-white transition-colors">{feature.desc}</p>
+                  <h3 className="text-3xl font-black mb-2 tracking-tighter uppercase">{feature.title}</h3>
+                  <p className="text-white/60 mb-6 group-hover:text-white transition-colors text-sm">{feature.desc}</p>
                   <button className="flex items-center gap-2 text-accent font-black tracking-widest text-xs uppercase group/btn">
-                    Learn More <MoveRight size={16} className="group-hover/btn:translate-x-2 transition-transform" />
+                    Explore Program <MoveRight size={16} className="group-hover/btn:translate-x-2 transition-transform" />
                   </button>
                 </div>
               </div>

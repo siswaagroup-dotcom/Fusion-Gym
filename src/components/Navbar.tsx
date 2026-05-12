@@ -1,8 +1,15 @@
 import React from 'react';
 import { gsap } from '@/src/lib/gsap';
 
-export const Navbar = () => {
+interface NavbarProps {
+  onJoinClick: () => void;
+}
+
+export const Navbar = ({ onJoinClick }: NavbarProps) => {
   const scrollTo = (id: string) => {
+    const element = document.querySelector(id);
+    if (!element) return;
+    
     gsap.to(window, {
       duration: 1,
       scrollTo: { y: id, offsetY: 80 },
@@ -23,13 +30,19 @@ export const Navbar = () => {
         {['Home', 'Programs', 'Trainers', 'About'].map((item) => (
           <button
             key={item}
-            onClick={() => scrollTo(`#${item.toLowerCase()}`)}
+            onClick={() => scrollTo(item === 'Programs' ? '#programs' : `#${item.toLowerCase()}`)}
             className="hover:text-white transition-colors cursor-pointer"
           >
             {item}
           </button>
         ))}
-        <button className="px-6 py-2 border border-accent text-accent rounded-full hover:bg-accent hover:text-black transition-all duration-300 font-bold">
+      </div>
+
+      <div className="flex items-center gap-4">
+        <button 
+          onClick={onJoinClick}
+          className="px-6 py-2 border border-accent text-accent rounded-full hover:bg-accent hover:text-black transition-all duration-300 font-bold"
+        >
           Join Fusion
         </button>
       </div>

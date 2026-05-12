@@ -1,6 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { gsap, ScrollTrigger } from '@/src/lib/gsap';
-import { CheckCircle2 } from 'lucide-react';
+import { gsap } from '@/src/lib/gsap';
 
 export const InspiredSection = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -60,13 +59,14 @@ export const InspiredSection = () => {
             We provide the tools, technology, and community to help you break through your limits. Our data-driven approach ensures every drop of sweat counts.
           </p>
 
-          <div ref={itemsRef} className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-12 gap-x-12">
             {features.map((feature, i) => (
-              <div key={i} className="inspired-item flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-xl glass border-accent/20 flex items-center justify-center group-hover:bg-accent transition-colors">
-                  <CheckCircle2 size={20} className="text-accent group-hover:text-black transition-colors" />
+              <div key={i} className="inspired-item flex flex-col gap-4 group">
+                <div className="flex items-center gap-4">
+                  <span className="text-3xl font-black text-accent opacity-30">0{i + 1}</span>
+                  <div className="h-[1px] flex-1 bg-white/10 group-hover:bg-accent/30 transition-colors" />
                 </div>
-                <span className="font-display font-bold text-lg">{feature}</span>
+                <h4 className="font-display font-black text-lg uppercase tracking-tighter">{feature}</h4>
               </div>
             ))}
           </div>

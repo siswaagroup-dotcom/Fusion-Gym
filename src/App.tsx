@@ -8,7 +8,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -17,8 +17,11 @@ import { InspiredSection } from './components/InspiredSection';
 import { Features } from './components/Features';
 import { Trainers } from './components/Trainers';
 import { Footer } from './components/Footer';
+import { JoinModal } from './components/JoinModal';
 
 export default function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -45,7 +48,7 @@ export default function App() {
 
   return (
     <div className="relative bg-bg-dark selection:bg-accent selection:text-black">
-      <Navbar />
+      <Navbar onJoinClick={() => setIsModalOpen(true)} />
       <main>
         <Hero />
         <TrustBar />
@@ -53,7 +56,8 @@ export default function App() {
         <Features />
         <Trainers />
       </main>
-      <Footer />
+      <Footer onJoinClick={() => setIsModalOpen(true)} />
+      <JoinModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </div>
   );
 }
