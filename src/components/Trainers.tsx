@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { gsap } from '@/src/lib/gsap';
-import { Instagram, Twitter, Linkedin } from 'lucide-react';
+import { Instagram, Twitter, Linkedin, ArrowUpRight } from 'lucide-react';
 
 export const Trainers = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -10,13 +10,13 @@ export const Trainers = () => {
       gsap.from('.trainer-card', {
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
+          start: 'top 70%',
         },
-        y: 100,
+        y: 150,
         opacity: 0,
-        stagger: 0.2,
-        duration: 1,
-        ease: 'power4.out',
+        stagger: 0.15,
+        duration: 1.2,
+        ease: 'expo.out',
       });
     }, sectionRef);
 
@@ -26,65 +26,98 @@ export const Trainers = () => {
   const trainers = [
     {
       name: 'Marcus Thorne',
-      role: 'Head Strength Coach',
-      img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop'
+      role: 'Master of Strength',
+      img: 'https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
     },
     {
       name: 'Elena Vance',
       role: 'HIIT Specialist',
-      img: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=2070&auto=format&fit=crop'
+      img: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=2070'
     },
     {
       name: 'Leon Brooks',
-      role: 'Mobility & Recovery',
-      img: 'https://images.unsplash.com/photo-1548690312-e3b507d17a12?q=80&w=2070&auto=format&fit=crop'
+      role: 'Recovery Expert',
+      img: 'https://images.unsplash.com/photo-1549476464-37392f717541?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
     }
   ];
 
   return (
-    <section id="trainers" ref={sectionRef} className="py-32 px-6">
+    <section id="trainers" ref={sectionRef} className="py-32 px-6 bg-[#0a0a0a] overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-          <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-6xl font-black mb-6">Expert <span className="text-accent italic">Coaching</span> Staff</h2>
-            <p className="text-white/50 text-lg">
-              Our trainers are more than just fitness enthusiasts; they are world-class athletes dedicated to your individual progress.
-            </p>
+        {/* Header with high-end typography */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-12">
+          <div className="relative">
+            <span className="text-accent text-xs font-bold tracking-[0.4em] uppercase mb-4 block">The Elite Team</span>
+            <h2 className="text-6xl md:text-8xl font-black leading-[0.8] uppercase italic tracking-tighter">
+              World Class <br />
+              <span className="text-transparent stroke-text">Mentors</span>
+            </h2>
           </div>
-          <button className="px-8 py-4 border border-accent/30 rounded-full text-accent font-black uppercase tracking-widest text-xs hover:bg-accent hover:text-black transition-all">
-            Meet All Trainers
-          </button>
+          <p className="max-w-xs text-white/40 text-sm leading-relaxed border-l border-white/10 pl-6">
+            Not just trainers, but architects of the human physique. Each mentor brings a decade of competitive experience.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Trainers Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-6">
           {trainers.map((trainer, i) => (
-            <div key={i} className="trainer-card group cursor-pointer">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl mb-6">
+            <div key={i} className="trainer-card group relative">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-zinc-900 border border-white/5">
+                {/* Image with sophisticated hover */}
                 <img 
                   src={trainer.img} 
                   alt={trainer.name}
-                  className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0"
+                  className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:scale-110 group-hover:grayscale-0 group-hover:rotate-1"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
-                  <div className="flex gap-4 mb-4 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 delay-100">
-                    <div className="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-accent hover:text-black transition-all">
-                      <Instagram size={20} />
-                    </div>
-                    <div className="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-accent hover:text-black transition-all">
-                      <Twitter size={20} />
-                    </div>
-                    <div className="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-accent hover:text-black transition-all">
-                      <Linkedin size={20} />
-                    </div>
+                
+                {/* Neon Overlay on Hover */}
+                <div className="absolute inset-0 bg-[#d4ff3f]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                {/* Social Floating Bar */}
+                <div className="absolute top-6 right-6 flex flex-col gap-3 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
+                  {[Instagram, Twitter, Linkedin].map((Icon, idx) => (
+                    <button key={idx} className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-white hover:bg-accent hover:text-black transition-all">
+                      <Icon size={18} />
+                    </button>
+                  ))}
+                </div>
+
+                {/* Role Badge */}
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-accent text-black px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-2 inline-block">
+                    {trainer.role}
                   </div>
                 </div>
               </div>
-              <p className="text-accent text-[10px] font-black uppercase tracking-[0.2em] mb-2">{trainer.role}</p>
-              <h4 className="text-3xl font-black">{trainer.name}</h4>
+
+              {/* Name that overlaps or sits boldly below */}
+              <div className="mt-8 flex justify-between items-center px-4">
+                <div>
+                  <h4 className="text-4xl font-black uppercase tracking-tighter leading-none group-hover:text-accent transition-colors duration-300">
+                    {trainer.name.split(' ')[0]} <br />
+                    {trainer.name.split(' ')[1]}
+                  </h4>
+                </div>
+                <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all rotate-[-45deg] group-hover:rotate-0">
+                   <ArrowUpRight size={20} />
+                </div>
+              </div>
             </div>
           ))}
         </div>
       </div>
+
+      <style jsx>{`
+        .stroke-text {
+          -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+        }
+        .group:hover .stroke-text {
+          -webkit-text-stroke: 1px #d4ff3f;
+        }
+      `}</style>
     </section>
   );
 };
+
+
+ 

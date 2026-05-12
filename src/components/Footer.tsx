@@ -97,7 +97,7 @@ export const Footer = ({ onJoinClick }: FooterProps) => {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center py-12 border-t border-white/5 text-xs font-bold text-white/20 uppercase tracking-widest gap-4 text-center">
-           <p>© 2024 FITFUSION GLOBAL. ALL RIGHTS RESERVED.</p>
+           <p>© 2024 FITNESS GLOBAL. ALL RIGHTS RESERVED.</p>
            <div className="flex gap-8">
               <span>Privacy</span>
               <span>Terms</span>

@@ -43,7 +43,7 @@ export const Navbar = ({ onJoinClick }: NavbarProps) => {
           onClick={onJoinClick}
           className="px-6 py-2 border border-accent text-accent rounded-full hover:bg-accent hover:text-black transition-all duration-300 font-bold"
         >
-          Join Fusion
+          Join Fitness
         </button>
       </div>
     </nav>
